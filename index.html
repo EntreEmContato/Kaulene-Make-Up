@@ -1,0 +1,961 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#26151c">
+  <meta name="description" content="Kaulene Araújo MakeUp — maquiagem profissional e cursos de maquiagem. Conheça os serviços e localize o Studio.">
+
+  <title>Kaulene Araújo | MakeUp</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --preto: #090609;
+      --rosa: #c98591;
+      --rosa-claro: #e8bdc3;
+      --rosa-forte: #a85e70;
+      --branco: #fff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "DM Sans", sans-serif;
+      color: var(--branco);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(168,94,112,.30), transparent 42%),
+        linear-gradient(160deg, #59313c, #26151c 42%, #090609 100%);
+      background-size: 100% 100%;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .22;
+      background:
+        radial-gradient(circle at 15% 25%, #c98591 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 40%, #e8bdc3 0 1px, transparent 2px),
+        radial-gradient(circle at 45% 75%, #c98591 0 1px, transparent 2px);
+      background-size: 130px 150px, 190px 210px, 160px 180px;
+      animation: estrelas 18s linear infinite;
+    }
+
+    @keyframes estrelas {
+      from { background-position: 0 0, 0 0, 0 0; }
+      to { background-position: 130px 150px, -190px 210px, 160px -180px; }
+    }
+
+    /* PARTÍCULAS */
+
+    .particulas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particula {
+      position: absolute;
+      bottom: -20px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--rosa-claro);
+      box-shadow: 0 0 10px 2px rgba(232,189,195,.7);
+      animation: flutuar linear infinite;
+      opacity: 0;
+    }
+
+    .particula:nth-child(1) { left: 8%; animation-duration: 12s; animation-delay: 0s; }
+    .particula:nth-child(2) { left: 22%; animation-duration: 16s; animation-delay: 3s; }
+    .particula:nth-child(3) { left: 38%; animation-duration: 14s; animation-delay: 5s; }
+    .particula:nth-child(4) { left: 55%; animation-duration: 18s; animation-delay: 1s; }
+    .particula:nth-child(5) { left: 70%; animation-duration: 13s; animation-delay: 4s; }
+    .particula:nth-child(6) { left: 88%; animation-duration: 17s; animation-delay: 2s; }
+    .particula:nth-child(7) { left: 95%; animation-duration: 15s; animation-delay: 6s; }
+
+    @keyframes flutuar {
+      0% {
+        transform: translateY(0) scale(.5);
+        opacity: 0;
+      }
+      15% { opacity: .8; }
+      80% { opacity: .6; }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    #container {
+      width: 100%;
+      max-width: 560px;
+      margin: auto;
+      padding: 0 22px;
+      position: relative;
+      z-index: 1;
+      animation: entrada 1s ease both;
+    }
+
+    @keyframes entrada {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* BANNER */
+
+    #banner {
+      width: 100%;
+      height: 240px;
+      position: relative;
+      border-radius: 0 0 25px 25px;
+      overflow: visible;
+      border: 1px solid rgba(201,133,145,.5);
+      box-shadow:
+        0 10px 35px rgba(0,0,0,.3),
+        0 0 25px rgba(168,94,112,.18);
+    }
+
+    .banner-imagem {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 0 0 25px 25px;
+    }
+
+    #banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 0 0 25px 25px;
+      background: linear-gradient(
+        120deg,
+        transparent 20%,
+        rgba(255,255,255,.13) 45%,
+        transparent 65%
+      );
+      transform: translateX(-120%);
+      animation: brilho-banner 7s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes brilho-banner {
+      0%, 55% { transform: translateX(-120%); }
+      80%, 100% { transform: translateX(120%); }
+    }
+
+    #banner > .banner-imagem img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      animation: zoom-banner 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoom-banner {
+      from { transform: scale(1); }
+      to { transform: scale(1.09); }
+    }
+
+    /* FOTO DE PERFIL */
+
+    .perfil-area {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -75px;
+      display: flex;
+      justify-content: center;
+      z-index: 3;
+    }
+
+    .perfil {
+      width: 136px;
+      height: 136px;
+      padding: 4px;
+      border-radius: 50%;
+      position: relative;
+      background: linear-gradient(
+        145deg,
+        #f5e2e3,
+        var(--rosa-forte),
+        #75404d,
+        var(--rosa-claro)
+      );
+      background-size: 250% 250%;
+      animation: aro 5s ease infinite, pulsar 3s ease-in-out infinite;
+      box-shadow:
+        0 0 18px rgba(201,133,145,.45),
+        0 0 42px rgba(168,94,112,.22);
+    }
+
+    @keyframes aro {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes pulsar {
+      0%, 100% {
+        box-shadow: 0 0 18px rgba(201,133,145,.4), 0 0 35px rgba(168,94,112,.15);
+      }
+      50% {
+        box-shadow: 0 0 28px rgba(201,133,145,.65), 0 0 55px rgba(168,94,112,.3);
+      }
+    }
+
+    .perfil img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      border: 3px solid var(--preto);
+    }
+
+    /* APRESENTAÇÃO */
+
+    .apresentacao {
+      text-align: center;
+      padding: 92px 8px 8px;
+    }
+
+    .subtitulo {
+      color: var(--rosa-claro);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(232,189,195,.5);
+    }
+
+    .apresentacao h1 {
+      font-family: "Playfair Display", serif;
+      font-size: 34px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      margin-bottom: 9px;
+      background: linear-gradient(100deg, #fff, #e8bdc3, #fff);
+      background-size: 200% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: texto-brilho 5s linear infinite;
+      filter: drop-shadow(0 2px 12px rgba(201,133,145,.18));
+    }
+
+    @keyframes texto-brilho {
+      to { background-position: 200% center; }
+    }
+
+    .apresentacao p {
+      color: #f1dce5;
+      font-size: 13px;
+      line-height: 1.9;
+      text-shadow: 0 1px 10px rgba(201,133,145,.12);
+    }
+
+    .detalhe {
+      width: 95px;
+      height: 1px;
+      margin: 21px auto 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--rosa-claro),
+        transparent
+      );
+      box-shadow: 0 0 12px var(--rosa);
+      position: relative;
+    }
+
+    .detalhe::after {
+      content: "✦";
+      position: absolute;
+      color: var(--rosa-claro);
+      font-size: 13px;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #26151c;
+      padding: 0 8px;
+      text-shadow: 0 0 10px var(--rosa-claro);
+    }
+
+    /* MENU */
+
+    #main-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+      padding: 30px 0 20px;
+    }
+
+    #main-menu li {
+      opacity: 0;
+      animation: subir-item .7s ease forwards;
+    }
+
+    #main-menu li:nth-child(1) { animation-delay: .2s; }
+    #main-menu li:nth-child(2) { animation-delay: .35s; }
+    #main-menu li:nth-child(3) { animation-delay: .5s; }
+    #main-menu li:nth-child(4) { animation-delay: .65s; }
+
+    @keyframes subir-item {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #main-menu a,
+    #main-menu button {
+      width: 100%;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 24px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        110deg,
+        rgba(201,133,145,.19),
+        rgba(255,255,255,.045)
+      );
+      border: 1px solid rgba(232,189,195,.48);
+      border-radius: 50px;
+      color: white;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .35s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        0 5px 18px rgba(0,0,0,.13),
+        inset 0 1px 0 rgba(255,255,255,.07);
+    }
+
+    #main-menu a::before,
+    #main-menu button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 70%;
+      height: 100%;
+      transform: skewX(-25deg);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.19),
+        transparent
+      );
+      transition: .6s ease;
+    }
+
+    #main-menu a:hover::before,
+    #main-menu button:hover::before {
+      left: 150%;
+    }
+
+    #main-menu a:hover,
+    #main-menu button:hover {
+      background: linear-gradient(
+        110deg,
+        rgba(168,94,112,.38),
+        rgba(255,255,255,.09)
+      );
+      border-color: var(--rosa-claro);
+      transform: translateY(-4px);
+      box-shadow:
+        0 9px 25px rgba(168,94,112,.25),
+        0 0 20px rgba(201,133,145,.2),
+        inset 0 1px 0 rgba(255,255,255,.12);
+    }
+
+    #main-menu a:active,
+    #main-menu button:active {
+      transform: scale(.98);
+    }
+
+    #main-menu ion-icon {
+      font-size: 23px;
+      color: var(--rosa-claro);
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 7px rgba(201,133,145,.55));
+    }
+
+    /* REDES SOCIAIS */
+
+    #social-links {
+      display: flex;
+      justify-content: center;
+      gap: 17px;
+      padding: 14px 0 27px;
+    }
+
+    #social-links a {
+      width: 49px;
+      height: 49px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(232,189,195,.4);
+      color: white;
+      font-size: 22px;
+      text-decoration: none;
+      transition: .35s ease;
+      box-shadow: 0 0 0 rgba(201,133,145,0);
+    }
+
+    #social-links a:hover {
+      background: rgba(168,94,112,.28);
+      border-color: var(--rosa-claro);
+      color: var(--rosa-claro);
+      transform: translateY(-5px) rotate(8deg);
+      box-shadow: 0 0 22px rgba(201,133,145,.3);
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      text-align: center;
+      padding: 10px 0 30px;
+      font-size: 11px;
+      line-height: 1.8;
+      color: #e3c8d5;
+      letter-spacing: .3px;
+    }
+
+    footer a {
+      color: var(--rosa-claro);
+      font-weight: 700;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    footer a:hover {
+      color: white;
+      text-shadow: 0 0 12px var(--rosa);
+    }
+
+    /* MODAL */
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal.aberto {
+      display: flex;
+      animation: aparecer .3s ease;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-conteudo {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      text-align: center;
+      padding: 40px 25px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at top, rgba(168,94,112,.2), transparent 55%),
+        linear-gradient(145deg, #2a1820, #10090e);
+      border: 1px solid rgba(201,133,145,.55);
+      box-shadow:
+        0 0 40px rgba(168,94,112,.2),
+        0 20px 60px rgba(0,0,0,.5);
+      animation: subir .35s ease;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(25px) scale(.95);
+        opacity: .5;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .fechar {
+      position: absolute;
+      top: 13px;
+      right: 14px;
+      width: 35px;
+      height: 35px;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      color: white;
+      background: rgba(255,255,255,.07);
+      font-size: 22px;
+      cursor: pointer;
+      transition: .25s;
+    }
+
+    .fechar:hover {
+      background: var(--rosa-forte);
+      transform: rotate(90deg);
+    }
+
+    .modal-icone {
+      font-size: 43px;
+      color: var(--rosa);
+      margin-bottom: 13px;
+      filter: drop-shadow(0 0 12px rgba(201,133,145,.5));
+    }
+
+    .modal-conteudo h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #fff0f6;
+    }
+
+    .modal-descricao {
+      font-size: 12px;
+      line-height: 1.8;
+      color: #dfcbd4;
+      margin-bottom: 25px;
+    }
+
+    /* SERVIÇOS */
+
+    .servicos {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .servico {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 17px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(201,133,145,.27);
+      border-radius: 18px;
+      transition: .3s ease;
+    }
+
+    .servico:hover {
+      background: rgba(168,94,112,.15);
+      border-color: rgba(201,133,145,.65);
+      transform: translateX(4px);
+      box-shadow: 0 0 18px rgba(201,133,145,.1);
+    }
+
+    .servico ion-icon {
+      color: var(--rosa);
+      font-size: 25px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .servico span {
+      color: #fff0f6;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.7;
+    }
+
+    .modal-observacao {
+      margin-top: 22px;
+      font-size: 11px;
+      color: #d4b4c3;
+      line-height: 1.7;
+    }
+
+    /* ACESSIBILIDADE */
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid var(--rosa-claro);
+      outline-offset: 4px;
+    }
+
+    /* CELULAR */
+
+    @media (max-width: 500px) {
+      #banner {
+        height: 205px;
+      }
+
+      .perfil-area {
+        bottom: -70px;
+      }
+
+      .perfil {
+        width: 126px;
+        height: 126px;
+      }
+
+      .apresentacao {
+        padding-top: 90px;
+      }
+
+      .apresentacao h1 {
+        font-size: 29px;
+      }
+
+      #main-menu {
+        gap: 12px;
+      }
+
+      #main-menu a,
+      #main-menu button {
+        min-height: 60px;
+        border-radius: 50px;
+      }
+
+      .modal-conteudo {
+        padding: 37px 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- BRILHOS FLUTUANTES -->
+
+  <div class="particulas" aria-hidden="true">
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+    <span class="particula"></span>
+  </div>
+
+  <main id="container">
+
+    <!-- BANNER -->
+
+    <div id="banner">
+
+      <div class="banner-imagem">
+        <img
+          src="./assents/Banner K.jpeg"
+          alt="Banner Kaulene Araújo MakeUp"
+        >
+      </div>
+
+      <!-- FOTO DE PERFIL -->
+
+      <div class="perfil-area">
+        <div class="perfil">
+          <img
+            src="./assents/Perfil.jpeg"
+            alt="Foto de perfil de Kaulene Araújo"
+          >
+        </div>
+      </div>
+
+    </div>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="apresentacao">
+
+      <div class="subtitulo">MakeUp</div>
+
+      <h1>Kaulene Araújo</h1>
+
+      <p>
+        Beleza, elegância e autoestima em cada detalhe.
+        <br>
+        Realçando sua beleza para momentos especiais.
+      </p>
+
+      <div class="detalhe"></div>
+
+    </section>
+
+    <!-- MENU PRINCIPAL -->
+
+    <ul id="main-menu">
+
+      <li>
+        <a
+          href="https://api.whatsapp.com/send?phone=5588988129843"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="logo-whatsapp"></ion-icon>
+          Entre em contato pelo WhatsApp
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="https://www.instagram.com/kaulenemakeup/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="logo-instagram"></ion-icon>
+          Acompanhe meu Instagram
+        </a>
+      </li>
+
+      <li>
+        <a
+          href="https://www.google.com/maps?q=-4.752508640289307,-40.82957458496094&z=17&hl=pt-BR"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon name="location-outline"></ion-icon>
+          Localização do Studio
+        </a>
+      </li>
+
+      <li>
+        <button
+          type="button"
+          id="abrir-modal"
+          aria-haspopup="dialog"
+          aria-controls="modal-servicos"
+        >
+          <ion-icon name="sparkles-outline"></ion-icon>
+          Conheça meus serviços
+        </button>
+      </li>
+
+    </ul>
+
+    <!-- REDES SOCIAIS -->
+
+    <div id="social-links">
+
+      <a
+        href="https://www.instagram.com/kaulenemakeup/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+      >
+        <ion-icon name="logo-instagram"></ion-icon>
+      </a>
+
+      <a
+        href="https://api.whatsapp.com/send?phone=5588988129843"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+      >
+        <ion-icon name="logo-whatsapp"></ion-icon>
+      </a>
+
+      <a
+        href="https://www.google.com/maps?q=-4.752508640289307,-40.82957458496094&z=17&hl=pt-BR"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Localização do Studio"
+      >
+        <ion-icon name="location"></ion-icon>
+      </a>
+
+    </div>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+      Cartão digital desenvolvido por
+      <a
+        href="https://www.instagram.com/gustavot_orres/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Gustavo</a>
+    </footer>
+
+  </main>
+
+  <!-- MODAL DE SERVIÇOS -->
+
+  <div
+    class="modal"
+    id="modal-servicos"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-modal"
+    aria-hidden="true"
+  >
+
+    <div class="modal-conteudo">
+
+      <button
+        class="fechar"
+        id="fechar-modal"
+        type="button"
+        aria-label="Fechar janela"
+      >
+        &times;
+      </button>
+
+      <div class="modal-icone">
+        <ion-icon name="sparkles-outline"></ion-icon>
+      </div>
+
+      <h2 id="titulo-modal">Meus Serviços</h2>
+
+      <p class="modal-descricao">
+        Conheça os serviços oferecidos por
+        Kaulene Araújo MakeUp.
+      </p>
+
+      <div class="servicos">
+
+        <div class="servico">
+          <ion-icon name="brush-outline"></ion-icon>
+          <span>
+            Maquiagem profissional para todas as ocasiões
+          </span>
+        </div>
+
+        <div class="servico">
+          <ion-icon name="color-palette-outline"></ion-icon>
+          <span>
+            Curso de automaquiagem
+          </span>
+        </div>
+
+        <div class="servico">
+          <ion-icon name="school-outline"></ion-icon>
+          <span>
+            Curso de Maquiador Profissional para Iniciantes
+          </span>
+        </div>
+
+      </div>
+
+      <p class="modal-observacao">
+        Para mais informações sobre os serviços e
+        agendamentos, entre em contato.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const modal = document.getElementById("modal-servicos");
+    const abrir = document.getElementById("abrir-modal");
+    const fechar = document.getElementById("fechar-modal");
+
+    function abrirModal() {
+      modal.classList.add("aberto");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      fechar.focus();
+    }
+
+    function fecharModal() {
+      modal.classList.remove("aberto");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      abrir.focus();
+    }
+
+    abrir.addEventListener("click", abrirModal);
+    fechar.addEventListener("click", fecharModal);
+
+    modal.addEventListener("click", function(event) {
+      if (event.target === modal) {
+        fecharModal();
+      }
+    });
+
+    document.addEventListener("keydown", function(event) {
+      if (!modal.classList.contains("aberto")) return;
+
+      if (event.key === "Escape") {
+        fecharModal();
+      }
+
+      if (event.key === "Tab" && event.shiftKey &&
+          document.activeElement === fechar) {
+        event.preventDefault();
+        fechar.focus();
+      }
+    });
+  </script>
+
+</body>
+</html>
